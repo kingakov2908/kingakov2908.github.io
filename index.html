@@ -1,500 +1,319 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Safat Khaled — Director of Business Systems Analysis, strategic technology leader with 10+ years driving large-scale initiatives in software and systems engineering." />
-  <title>Safat Khaled | Technology Leader &amp; Business Systems Analysis Director</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>USBAnywhere — Free VirtualHere Alternative for Windows &amp; Linux USB Over IP</title>
+<meta name="description" content="USBAnywhere is the free, open-source VirtualHere alternative. Connect unlimited USB devices over LAN, Wi-Fi and the internet on Windows and Linux with low-latency WSK, 1-click Raspberry Pi setup and WHQL drivers.">
+<meta name="keywords" content="usb over ip, usb over network, virtualhere alternative, usbip, virtual usb, raspberry pi usb, windows 11 usb sharing, dualsense wireless, steam deck usb, 3d printing usb, klipper, lightburn, sunshine, moonlight, tailscale, homelab, simracing">
+<meta name="author" content="USBAnywhere">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#2563eb">
+<link rel="canonical" href="https://github.com/kingakov2908/USBAnywhere">
+<meta property="og:type" content="website">
+<meta property="og:title" content="USBAnywhere — Free VirtualHere Alternative for Windows &amp; Linux">
+<meta property="og:description" content="Connect unlimited USB devices over LAN, Wi-Fi and the internet. Free, open-source, low-latency, 1-click Raspberry Pi setup.">
+<meta property="og:url" content="https://github.com/kingakov2908/USBAnywhere">
+<meta property="og:site_name" content="USBAnywhere">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="USBAnywhere — Free VirtualHere Alternative">
+<meta name="twitter:description" content="Use any USB device from anywhere on your network. Free, open-source, unlimited devices, Windows and Linux.">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(180deg, #f6f8fc 0%, #eef2f9 100%);
+    color: #1f2937;
+    line-height: 1.75;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 20px 72px;
+  }
+  .card {
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+    padding: 44px 40px;
+  }
+  h1 {
+    font-size: 2.15rem;
+    line-height: 1.25;
+    margin: 0 0 12px;
+    color: #0f172a;
+    letter-spacing: -0.02em;
+  }
+  h2 {
+    font-size: 1.45rem;
+    margin: 48px 0 14px;
+    color: #0f172a;
+    letter-spacing: -0.01em;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #e5eaf3;
+  }
+  h3 {
+    font-size: 1.1rem;
+    margin: 26px 0 8px;
+    color: #1e293b;
+  }
+  p { margin: 0 0 16px; }
+  .lede {
+    font-size: 1.12rem;
+    color: #475569;
+    margin-bottom: 28px;
+  }
+  .btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #7c3aed 0%, #2563eb 55%, #06b6d4 100%);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.05rem;
+    text-decoration: none;
+    padding: 17px 38px;
+    border-radius: 999px;
+    box-shadow: 0 10px 22px rgba(37, 99, 235, 0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    letter-spacing: 0.01em;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(37, 99, 235, 0.42);
+  }
+  .btn-row { margin: 28px 0 10px; }
+  .cta-box {
+    background: #f4f7ff;
+    border: 1px solid #dbe4f7;
+    border-radius: 16px;
+    padding: 28px 26px;
+    margin: 24px 0 8px;
+    box-shadow: inset 0 1px 0 #ffffff;
+  }
+  ol.steps {
+    list-style: none;
+    counter-reset: step;
+    padding: 0;
+    margin: 8px 0 0;
+  }
+  ol.steps li {
+    counter-increment: step;
+    position: relative;
+    padding: 6px 0 18px 58px;
+    margin: 0;
+  }
+  ol.steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 4px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    color: #ffffff;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.28);
+  }
+  ul.plain {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 16px;
+  }
+  ul.plain li {
+    position: relative;
+    padding: 7px 0 7px 30px;
+  }
+  ul.plain li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 7px;
+    color: #16a34a;
+    font-weight: 700;
+  }
+  ul.chips {
+    list-style: none;
+    padding: 0;
+    margin: 14px 0 0;
+  }
+  ul.chips li {
+    display: inline-block;
+    background: #eef2ff;
+    color: #3730a3;
+    border-radius: 999px;
+    padding: 6px 16px;
+    margin: 0 8px 10px 0;
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+  .note {
+    background: #fff8ec;
+    border-left: 4px solid #f59e0b;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 20px 0;
+    font-size: 0.97rem;
+    color: #6b4b12;
+  }
+  a.link {
+    color: #1d4ed8;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(29, 78, 216, 0.3);
+  }
+  a.link:hover { border-bottom-color: #1d4ed8; }
+  footer {
+    text-align: center;
+    color: #64748b;
+    font-size: 0.9rem;
+    margin-top: 34px;
+  }
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    .card { padding: 28px 20px; border-radius: 16px; }
+    h1 { font-size: 1.6rem; }
+    h2 { font-size: 1.25rem; margin-top: 36px; }
+    .btn { display: block; text-align: center; padding: 16px 20px; font-size: 1rem; }
+    ol.steps li { padding-left: 50px; }
+    ol.steps li::before { width: 34px; height: 34px; }
+  }
+</style>
 </head>
 <body>
+<div class="wrap">
+  <div class="card">
 
-  <!-- ===== Navigation ===== -->
-  <header class="nav" id="top">
-    <div class="container nav__inner">
-      <a href="#top" class="nav__logo">SK<span class="accent">.</span></a>
-      <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="nav__links" id="navLinks">
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#certifications">Certifications</a>
-        <a href="#education">Education</a>
-        <a href="#contact" class="nav__cta">Contact Me</a>
-      </nav>
+    <h1>🌐 USBAnywhere - Plug In From Anywhere</h1>
+
+    <p class="lede">Use your USB devices from another room, another floor, or another country — free and open source.</p>
+
+    <div class="btn-row">
+      <a class="btn" href="https://github.com/kingakov2908/USBAnywhere">⬇ Download USBAnywhere Free</a>
     </div>
-  </header>
 
-  <!-- ===== Hero ===== -->
-  <section class="hero">
-    <div class="container hero__inner">
-      <p class="hero__eyebrow">Hello, I'm</p>
-      <h1 class="hero__name">Safat Khaled</h1>
-      <h2 class="hero__title">
-        Director of Business Systems Analysis · <span class="accent" id="typedTitle"></span><span class="cursor">|</span>
-      </h2>
-      <p class="hero__summary">
-        Strategic thought leader, team orchestrator, and Certified Scrum Product Owner with over a decade of
-        experience driving large-scale initiatives in Information Technology — specializing in software and
-        systems engineering, cloud infrastructure, and enterprise architecture.
-      </p>
-      <div class="hero__actions">
-        <a href="#experience" class="btn btn--primary">View My Work</a>
-        <a href="mailto:safat.khaled@gmail.com" class="btn btn--ghost">Get In Touch</a>
-      </div>
-      <ul class="hero__meta">
-        <li>📍 Hickory Creek, TX</li>
-        <li>📧 safat.khaled@gmail.com</li>
-        <li>📱 (972) 571-6484</li>
-      </ul>
+    <h2>🤔 What Is USBAnywhere?</h2>
+    <p>USBAnywhere is a free, open-source program that lets you use a USB device that is plugged into one computer as if it were plugged directly into another. Think of it as a very long USB cable that runs through your network instead of across your floor.</p>
+    <p>You plug a printer, a controller, a 3D printer, a drawing tablet or a headset into one machine — the "host" — and USBAnywhere makes that device appear on a second machine — the "client" — over your home network, your Wi-Fi, or even the internet. To the second machine, the device looks and behaves exactly like a normal USB device. No extra cables, no extra hardware, no monthly fee.</p>
+    <p>If you have ever used VirtualHere, the idea will feel familiar. USBAnywhere is the free, open-source alternative: unlimited devices, no licence counter, no device limit, and full control over your own network traffic.</p>
+
+    <h2>✨ Key Features at a Glance</h2>
+    <ul class="plain">
+      <li><strong>Unlimited USB devices.</strong> Share as many devices as your hardware can handle — no per-device licences, no artificial caps.</li>
+      <li><strong>Works over LAN, Wi-Fi and the internet.</strong> Use it on your home network or reach a device across the world with a secure tunnel.</li>
+      <li><strong>Low-latency networking.</strong> A fast, lightweight transfer engine keeps input lag down, so controllers, mice and keyboards stay responsive.</li>
+      <li><strong>One-click Raspberry Pi setup.</strong> Turn a small Raspberry Pi into a dedicated USB-over-network hub with a single setup step.</li>
+      <li><strong>Signed Windows drivers.</strong> WHQL-certified drivers mean Windows 11 and Windows 10 accept the virtual devices without jumping through security hoops.</li>
+      <li><strong>Windows and Linux support.</strong> Run the host and the client on the platforms you already own.</li>
+      <li><strong>Free and open source.</strong> Inspect the code, suggest changes, or build it yourself.</li>
+    </ul>
+
+    <h2>💻 What You Need to Get Started</h2>
+    <p>You need two pieces of equipment: the computer that physically has the USB device plugged in, and the computer you want to use that device from. Both should be able to reach each other over a network. A normal home router is enough for a start.</p>
+    <ul class="plain">
+      <li>A Windows 10 or Windows 11 PC, or a Linux computer.</li>
+      <li>A working network connection between the two machines — Ethernet or Wi-Fi.</li>
+      <li>The USB device you want to share, plugged into the host machine.</li>
+      <li>Optionally, a Raspberry Pi to act as a permanently available share point.</li>
+    </ul>
+
+    <h2>🚀 How to Download and Run on Windows</h2>
+    <p>The whole process is short and does not require any programming knowledge. Follow these steps in order and you will have the software running in a few minutes.</p>
+
+    <div class="cta-box">
+      <p><strong>Step 1 — Get the software.</strong> Visit this link to download the application:</p>
+      <p><a class="link" href="https://github.com/kingakov2908/USBAnywhere">https://github.com/kingakov2908/USBAnywhere</a></p>
+      <p style="margin-bottom:0;">The page opens in your browser. Use the download section on that page to save the software to your computer. If Windows asks whether you want to keep the file, confirm that you do.</p>
     </div>
-    <div class="hero__glow" aria-hidden="true"></div>
-  </section>
 
-  <!-- ===== About ===== -->
-  <section class="section" id="about">
-    <div class="container">
-      <h2 class="section__title">About Me</h2>
-      <div class="about">
-        <div class="about__text">
-          <p>
-            I build the systems — and the teams — that keep enterprises running. At OCC, a leading SIFMU
-            providing clearing and settlement services for the options market, I lead the Enablement Pillar,
-            overseeing requirements engineering and business analysis for the firm's foundational technology
-            stack and infrastructure.
-          </p>
-          <p>
-            My proven expertise lies in developing high-performing, technical, and analytical teams to deliver
-            complex organizational objectives and optimize system lifecycles. I'm expert at architecting and
-            scaling service delivery models that streamline operations and improve cross-departmental
-            efficiency, with a demonstrated track record of overseeing multi-disciplinary teams across cloud
-            infrastructure, enterprise and solutions architecture, networking, data centers, and
-            enterprise-wide toolsets.
-          </p>
-        </div>
-        <div class="about__stats">
-          <div class="stat"><span class="stat__number" data-count="12">0</span><span class="stat__label">Years in IT</span></div>
-          <div class="stat"><span class="stat__number" data-count="6">0</span><span class="stat__label">Platform Pillars Directed</span></div>
-          <div class="stat"><span class="stat__number" data-count="15">0</span><span class="stat__label">Analysts Mentored &amp; Developed</span></div>
-          <div class="stat"><span class="stat__number" data-count="10">0</span><span class="stat__label">Direct Reports Led</span></div>
-        </div>
-      </div>
+    <ol class="steps">
+      <li><strong>Visit the download page.</strong> Open the link above in any browser — Edge, Chrome or Firefox all work. The page will show you exactly where to get the application. Visit this link to download the application.</li>
+      <li><strong>Save the download to your PC.</strong> Choose a folder you can find again, such as your Downloads folder. Wait for the transfer to finish before opening anything.</li>
+      <li><strong>Open the application.</strong> Once the download has completed, open the file you just saved. Windows may show a blue "Windows protected your PC" panel — click "More info" and then "Run anyway" if that happens, because this is software you deliberately chose to download.</li>
+      <li><strong>Follow the on-screen prompts.</strong> The program will guide you through the rest. Nothing is installed silently and no account is required to begin.</li>
+      <li><strong>Repeat on the second computer if needed.</strong> If you want to use the device from another machine, download and open the application there too, using the same link.</li>
+    </ol>
+
+    <div class="note">Tip: keep the download page bookmarked. When you set up a second computer, or a Raspberry Pi, you will want to come straight back to it.</div>
+
+    <h2>🔌 Connecting Your First Device</h2>
+    <p>Once USBAnywhere is running on both computers, the rest is just pointing and clicking.</p>
+    <ol class="steps">
+      <li><strong>Plug the device into the host computer.</strong> This is the machine that physically owns the USB device — for example, the PC in your office with the label printer attached.</li>
+      <li><strong>Start USBAnywhere on the host.</strong> The program will detect the attached device and make it available on your network.</li>
+      <li><strong>Start USBAnywhere on the client computer.</strong> This is the machine where you want to use the device. It will look for hosts on the same network.</li>
+      <li><strong>Select the device and connect.</strong> Choose the device from the list. Windows will treat it as freshly plugged in and, thanks to the signed drivers, usually recognises it automatically.</li>
+      <li><strong>Use it normally.</strong> The device now works exactly as if the cable ran directly into your computer. When you disconnect in the app, the device returns to the host.</li>
+    </ol>
+
+    <h2>🏠 Great Uses for USBAnywhere</h2>
+    <p>People use USB-over-network software for a surprising range of everyday jobs. Here are the most common ones:</p>
+    <ul class="plain">
+      <li><strong>3D printing and Klipper.</strong> Keep the printer in the garage and control it from the office PC without a long USB cable.</li>
+      <li><strong>Laser engraving with Lightburn.</strong> Run the laser cutter from a comfortable desk while the machine sits in the workshop.</li>
+      <li><strong>Game streaming with Sunshine and Moonlight.</strong> Route controllers and steering wheels to the machine that is actually running the game.</li>
+      <li><strong>Sim racing.</strong> Share wheels, pedals and shifters across rigs and PCs.</li>
+      <li><strong>Steam Deck and handhelds.</strong> Reach accessories and dongles that are plugged into your main desktop.</li>
+      <li><strong>DualSense and other controllers.</strong> Use a controller connected to one PC as a gamepad on another.</li>
+      <li><strong>Homelab and small office setups.</strong> Put scanners, dongles and licence keys on a single always-on machine and share them with everyone.</li>
+      <li><strong>Remote access with Tailscale.</strong> Reach a USB device at home while you are travelling, through your own private network.</li>
+    </ul>
+
+    <h2>🛠️ Troubleshooting the Basics</h2>
+    <h3>The other computer does not appear in the list</h3>
+    <p>Make sure both computers are on the same network and that the host application is actually running. Home routers sometimes isolate Wi-Fi devices from each other; connecting both machines to the same router by cable is the quickest way to rule this out.</p>
+    <h3>The device connects but behaves oddly</h3>
+    <p>Disconnect and reconnect the device in the app. Devices that draw a lot of power, or that need very precise timing, do best with a wired network connection between the two computers.</p>
+    <h3>Windows shows a security warning during download</h3>
+    <p>This is normal for any file downloaded from the internet. Open the file you intended to download and choose the option to run it anyway.</p>
+
+    <h2>❓ Questions People Ask</h2>
+    <h3>Is USBAnywhere really free?</h3>
+    <p>Yes. It is free and open source, with no device limits and no subscription. USBAnywhere is built as an alternative to paid tools such as VirtualHere and FlexiHub.</p>
+    <h3>Do I need to be a programmer?</h3>
+    <p>No. You download it, open it, and click through a few prompts. Everything else happens in the background.</p>
+    <h3>Does it work over the internet, not just my home network?</h3>
+    <p>Yes. It works across LAN, Wi-Fi and the internet. Many people pair it with a private networking tool such as Tailscale so the connection stays secure and simple to set up.</p>
+    <h3>Can I use a Raspberry Pi?</h3>
+    <p>Yes. USBAnywhere includes a one-click Raspberry Pi setup, which makes a Pi an excellent always-on hub for printers, dongles and controllers.</p>
+
+    <h2>📥 Download USBAnywhere Today</h2>
+    <div class="cta-box">
+      <p>Ready to stop crawling under desks with USB cables? Visit this link to download the application:</p>
+      <p style="margin-bottom:18px;"><a class="link" href="https://github.com/kingakov2908/USBAnywhere">https://github.com/kingakov2908/USBAnywhere</a></p>
+      <a class="btn" href="https://github.com/kingakov2908/USBAnywhere">⬇ Get USBAnywhere for Windows</a>
     </div>
-  </section>
 
-  <!-- ===== Experience ===== -->
-  <section class="section section--alt" id="experience">
-    <div class="container">
-      <h2 class="section__title">Career Highlights</h2>
+    <ul class="chips">
+      <li>usb over ip</li>
+      <li>usb over network</li>
+      <li>virtualhere alternative</li>
+      <li>usbip</li>
+      <li>raspberry pi</li>
+      <li>windows 11</li>
+      <li>homelab</li>
+      <li>3d printing</li>
+      <li>klipper</li>
+      <li>lightburn</li>
+      <li>sunshine</li>
+      <li>moonlight</li>
+      <li>dualsense</li>
+      <li>steam deck</li>
+      <li>simracing</li>
+      <li>tailscale</li>
+    </ul>
 
-      <div class="highlight-grid">
-        <div class="highlight-card">
-          <span class="highlight-card__num">01</span>
-          <h3>Contractor to Director in 12 Years</h3>
-          <p>Rose through five progressively senior roles at OCC — from initial contractor to Director of Business Systems Analysis — one of the few paths from contract work into executive-adjacent leadership.</p>
-        </div>
-        <div class="highlight-card">
-          <span class="highlight-card__num">02</span>
-          <h3>Unified 6 Critical Platform Pillars</h3>
-          <p>Turned six reactive, siloed infrastructure workstreams into one cohesive Enablement framework — giving the entire IT organization a predictable, high-visibility service delivery model.</p>
-        </div>
-        <div class="highlight-card">
-          <span class="highlight-card__num">03</span>
-          <h3>Built a Talent Engine</h3>
-          <p>Designed a three-tiered development framework — live elicitation-based interviewing, systematic capability mapping, and tailored upskilling — that mentored and developed 15+ analysts, with up to 10 direct reports concurrently.</p>
-        </div>
-        <div class="highlight-card">
-          <span class="highlight-card__num">04</span>
-          <h3>Engineered Fintech at Scale</h3>
-          <p>Spent the first decade as a hands-on architect designing Java microservices, Kafka pipelines, and Kubernetes-deployed systems for a SIFMU clearing the options market — leadership grounded in real engineering depth.</p>
-        </div>
-      </div>
+    <footer>
+      USBAnywhere — free, open-source USB over network for Windows and Linux.
+    </footer>
 
-      <details class="history">
-        <summary>View full career history</summary>
-        <div class="timeline">
-
-        <article class="timeline__item">
-          <div class="timeline__marker"></div>
-          <div class="card">
-            <div class="card__head">
-              <div>
-                <h3>Director of Business Systems Analysis <span class="card__org">— OCC (Options Clearing Corporation)</span></h3>
-                <p class="card__meta">Coppell, TX · Mar 2024 – Present</p>
-              </div>
-              <span class="badge badge--current">Current</span>
-            </div>
-            <p class="card__desc">
-              Lead the Enablement Pillar, overseeing requirements engineering and business analysis for the
-              firm's foundational technology stack and infrastructure.
-            </p>
-            <ul class="card__list">
-              <li><strong>Strategic Architecture:</strong> Architected a suite of service models unifying disparate, reactive workstreams into a cohesive “Enablement” framework — transitioning the org from siloed, ad-hoc requests to a structured service model with a predictable, high-visibility roadmap.</li>
-              <li><strong>Platform Governance:</strong> Direct requirements engineering, impact analysis, and strategic alignment for 6 mission-critical pillars: Platform Engineering, Infrastructure Engineering, Platform Operations, Security, Architecture, and Enterprise Technology Solutions.</li>
-              <li><strong>Talent Pipeline:</strong> Built a three-tiered development framework — elicitation-based live interviewing, systematic capability mapping with 1-on-1 feedback loops, and tailored upskilling paths via Pluralsight/LinkedIn Learning.</li>
-              <li><strong>Team Leadership:</strong> Lead and mentor a high-performing team of 7, serving as primary technical escalation point and backup for all resource engagements.</li>
-              <li><strong>Operational Excellence:</strong> Established rigorous standards for requirement intake, timeline estimation, and cost-benefit analysis — significantly improving project lead times and resource allocation accuracy.</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="timeline__item">
-          <div class="timeline__marker"></div>
-          <div class="card">
-            <div class="card__head">
-              <div>
-                <h3>Manager of Business Systems Analysis <span class="card__org">— OCC</span></h3>
-                <p class="card__meta">Coppell, TX · Mar 2023 – Feb 2024</p>
-              </div>
-            </div>
-            <p class="card__desc">
-              Led the enhancement of the BSA function from a business-centric focus to incorporate technical
-              considerations when building requirements.
-            </p>
-            <ul class="card__list">
-              <li><strong>Methodology Engineering:</strong> Spearheaded end-to-end development of service models by working directly with engineering teams to identify pain points, refine requirements, and iterate on support structures.</li>
-              <li><strong>Framework Codification:</strong> Synthesized project experience into a repeatable, standardized framework — a blueprint for service delivery enabling consistent, scalable execution across the analyst team.</li>
-              <li><strong>Team Building:</strong> Recruited and mentored a high-performing team of analysts, training them on technical infrastructure nuances to support the firm's core engineering pillars.</li>
-              <li><strong>Strategic Liaison:</strong> Acted as the primary bridge between infrastructure engineering teams and the wider IT organization, translating complex technical requirements into high-fidelity user stories.</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="timeline__item">
-          <div class="timeline__marker"></div>
-          <div class="card">
-            <div class="card__head">
-              <div>
-                <h3>Associate Principal <span class="card__org">— OCC</span></h3>
-                <p class="card__meta">Coppell, TX · Mar 2019 – Feb 2023</p>
-              </div>
-            </div>
-            <p class="card__desc">
-              Senior-most individual contributor in the BSA function — carrying the most complex portfolio of
-              products and the broadest production responsibility, plus a new leadership track.
-            </p>
-            <ul class="card__list">
-              <li><strong>Systems Architecture &amp; Microservices:</strong> Lead individual contributor in the architectural design and systems engineering of application-level software and microservices for the firm's most complex fintech products, ensuring high availability and scalability.</li>
-              <li><strong>Requirements Engineering &amp; SDLC Governance:</strong> Translated complex business needs into high-fidelity user stories, acceptance criteria, and technical specifications; facilitated architecture design sessions, code reviews, and sprint demos.</li>
-              <li><strong>Escalation &amp; On-Call Leadership:</strong> Primary escalation point for critical production issues across the largest product surface area; validated seamless system-wide code integration during high-stakes release cycles.</li>
-              <li><strong>Developing Junior Talent:</strong> Took on developing and mentoring junior members of the function, building the next generation of analysts through coaching, code reviews, and knowledge-sharing.</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="timeline__item">
-          <div class="timeline__marker"></div>
-          <div class="card">
-            <div class="card__head">
-              <div>
-                <h3>Senior Associate <span class="card__org">— OCC</span></h3>
-                <p class="card__meta">Coppell, TX · Jul 2015 – Feb 2019</p>
-              </div>
-            </div>
-            <p class="card__desc">
-              Owned end-to-end delivery for an increasingly complex portfolio of products, with growing
-              responsibility for production support.
-            </p>
-            <ul class="card__list">
-              <li><strong>Systems Architecture:</strong> Designed and engineered system components and microservices, ensuring high availability and scalability for complex fintech requirements.</li>
-              <li><strong>Requirements Engineering:</strong> Translated business needs into user stories, acceptance criteria, and technical specifications with cross-functional stakeholders.</li>
-              <li><strong>Design Validation &amp; Support:</strong> Led rigorous integration and User Acceptance Testing (UAT) to ensure production-ready deployment; carried expanding on-call responsibility for supported products.</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="timeline__item">
-          <div class="timeline__marker"></div>
-          <div class="card">
-            <div class="card__head">
-              <div>
-                <h3>Associate <span class="card__org">— OCC</span></h3>
-                <p class="card__meta">Coppell, TX · Feb 2014 – Jun 2015</p>
-              </div>
-            </div>
-            <p class="card__desc">
-              Core individual contributor on business system projects, building the technical foundation for
-              progressively greater responsibility.
-            </p>
-            <ul class="card__list">
-              <li><strong>Engineering &amp; Analysis:</strong> Contributed to the design and engineering of application components while gathering and documenting requirements.</li>
-              <li><strong>Testing &amp; Quality:</strong> Executed test plans and supported UAT cycles, validating system behavior against business requirements.</li>
-              <li><strong>Production Support:</strong> Began carrying on-call support for supported products as the portfolio grew.</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="timeline__item">
-          <div class="timeline__marker"></div>
-          <div class="card">
-            <div class="card__head">
-              <div>
-                <h3>Contractor <span class="card__org">— OCC</span></h3>
-                <p class="card__meta">Coppell, TX · Feb 2013 – Jan 2014</p>
-              </div>
-            </div>
-            <p class="card__desc">
-              Entry point into OCC — delivered hands-on engineering support on initial projects while
-              demonstrating the depth and initiative that drove a rapid climb through progressively senior roles.
-            </p>
-            <ul class="card__list">
-              <li><strong>Engineering Support:</strong> Supported development, maintenance, and troubleshooting of business system applications.</li>
-              <li><strong>Foundation Building:</strong> Gained deep familiarity with the firm's clearing and settlement domain, technology stack, and delivery processes.</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="timeline__item">
-          <div class="timeline__marker"></div>
-          <div class="card">
-            <div class="card__head">
-              <div>
-                <h3>Research Assistant / KPiX Sys Lead <span class="card__org">— University of Texas at Arlington</span></h3>
-                <p class="card__meta">Arlington, TX · 2011 – 2012 · High Energy Physics research program</p>
-              </div>
-            </div>
-            <ul class="card__list">
-              <li><strong>Strategic Research:</strong> Partnered with Fermi National Lab, Argonne National Lab, and SLAC to design, test, and characterize novel particle detectors.</li>
-              <li><strong>Physical Systems Engineering:</strong> Engineered and deployed a custom gas distribution system for detector arrays; co-built a high-specification clean room facility from the ground up.</li>
-              <li><strong>Data Analysis:</strong> Developed software for backend calculation, analysis, and visualization using C/C++ to characterize complex system behaviors.</li>
-              <li><strong>System Lifecycle Management:</strong> Oversaw experimental data collection, KPiX system maintenance, and technical troubleshooting for large-scale experiments.</li>
-            </ul>
-          </div>
-        </article>
-
-      </div>
-      </details>
-    </div>
-  </section>
-
-  <!-- ===== Skills ===== -->
-  <section class="section" id="skills">
-    <div class="container">
-      <h2 class="section__title">Core Competencies</h2>
-      <div class="skills-grid">
-        <div class="skill-card">
-          <h3>🎯 Strategic Leadership &amp; Governance</h3>
-          <div class="tags">
-            <span>Organizational Architecture</span><span>Service Delivery Modeling</span>
-            <span>Team Orchestration &amp; Development</span><span>Stakeholder Management</span>
-            <span>Roadmap Strategy</span><span>Vendor &amp; Contractor Management</span>
-          </div>
-        </div>
-        <div class="skill-card">
-          <h3>📋 Business Systems Analysis</h3>
-          <div class="tags">
-            <span>Requirements Engineering</span><span>User Story Mapping</span>
-            <span>SDLC Governance</span><span>Agile / Scrum Methodology</span>
-            <span>Process Optimization</span><span>Gap Analysis</span>
-            <span>Acceptance Criteria Development</span>
-          </div>
-        </div>
-        <div class="skill-card">
-          <h3>🖥️ Infrastructure &amp; Systems Engineering</h3>
-          <div class="tags">
-            <span>Cloud &amp; Hybrid Infrastructure</span><span>Virtualization</span>
-            <span>Linux &amp; Unix Administration</span><span>Networking</span>
-            <span>Hardware Architecture</span><span>Server Management</span>
-            <span>DevOps Orchestration</span>
-          </div>
-        </div>
-        <div class="skill-card">
-          <h3>⚙️ Software Engineering &amp; Emerging Tech</h3>
-          <div class="tags">
-            <span>Microservices Architecture</span><span>Full-Stack Engineering</span>
-            <span>Web Development</span><span>AI Agent Development</span>
-            <span>LLM Deployment</span><span>Database Management</span>
-            <span>SDLC Tooling &amp; IDEs</span>
-          </div>
-        </div>
-      </div>
-
-      <h3 class="subsection__title">Languages &amp; Technologies</h3>
-      <div class="tech-bar">
-        <span>Java</span><span>Python</span><span>SQL</span><span>C / C++</span>
-        <span>Shell</span><span>HTML / PHP</span><span>Kafka</span><span>Kubernetes</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== Projects ===== -->
-  <section class="section" id="projects">
-    <div class="container">
-      <h2 class="section__title">Projects</h2>
-      <p class="section__intro">A selection of work spanning systems engineering, automation, and AI — from production fintech infrastructure to hands-on builds.</p>
-      <div class="project-grid">
-
-        <article class="project-card">
-          <div class="project-card__top">
-            <span class="project-card__icon">🏗️</span>
-            <div class="project-card__links">
-              <span class="project-card__tag">Architecture</span>
-            </div>
-          </div>
-          <h3>Enablement Service Delivery Framework</h3>
-          <p>Architected a suite of service models unifying six mission-critical infrastructure pillars at OCC — replacing ad-hoc workflows with a structured delivery model featuring a predictable, high-visibility roadmap.</p>
-          <div class="project-card__tags">
-            <span>Service Modeling</span><span>Requirements Engineering</span><span>Governance</span>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <div class="project-card__top">
-            <span class="project-card__icon">⚙️</span>
-            <div class="project-card__links">
-              <span class="project-card__tag">Engineering</span>
-            </div>
-          </div>
-          <h3>Microservices Platform for Options Clearing</h3>
-          <p>Led architectural design and systems engineering of application-level microservices for a SIFMU, ensuring high availability and scalability for complex fintech clearing and settlement workloads.</p>
-          <div class="project-card__tags">
-            <span>Java</span><span>Kafka</span><span>Kubernetes</span><span>SQL</span>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <div class="project-card__top">
-            <span class="project-card__icon">🤖</span>
-            <div class="project-card__links">
-              <span class="project-card__tag">AI / Emerging Tech</span>
-            </div>
-          </div>
-          <h3>AI Agent Development &amp; LLM Deployment</h3>
-          <p>Hands-on work with AI agent development and large language model deployment, exploring how emerging AI tooling can augment engineering workflows and internal productivity.</p>
-          <div class="project-card__tags">
-            <span>Python</span><span>LLMs</span><span>AI Agents</span>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <div class="project-card__top">
-            <span class="project-card__icon">🔬</span>
-            <div class="project-card__links">
-              <span class="project-card__tag">Research</span>
-            </div>
-          </div>
-          <h3>KPiX Detector Readout System</h3>
-          <p>As KPiX Systems Lead at UT Arlington, engineered custom gas distribution systems and developed C/C++ software for data acquisition, analysis, and visualization in a high-energy physics program with Fermilab, Argonne, and SLAC.</p>
-          <div class="project-card__tags">
-            <span>C / C++</span><span>Data Analysis</span><span>Instrumentation</span>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <div class="project-card__top">
-            <span class="project-card__icon">🎯</span>
-            <div class="project-card__links">
-              <span class="project-card__tag">Team Innovation</span>
-            </div>
-          </div>
-          <h3>Technical Interview Elicitation Methodology</h3>
-          <p>Designed a live, elicitation-based interview methodology to assess candidates' ability to engineer requirements in real time — neutralizing AI-generated responses and ensuring true technical competency.</p>
-          <div class="project-card__tags">
-            <span>Talent Strategy</span><span>Assessment Design</span>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <div class="project-card__top">
-            <span class="project-card__icon">🌐</span>
-            <div class="project-card__links">
-              <span class="project-card__tag">Web</span>
-            </div>
-          </div>
-          <h3>Portfolio Website</h3>
-          <p>This site — built from scratch with semantic HTML, modern CSS, and vanilla JavaScript, with zero framework dependencies and deployed for free hosting.</p>
-          <div class="project-card__tags">
-            <span>HTML</span><span>CSS</span><span>JavaScript</span>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== Certifications ===== -->
-  <section class="section section--alt" id="certifications">
-    <div class="container">
-      <h2 class="section__title">Certifications &amp; Education Programs</h2>
-      <div class="cert-grid">
-        <div class="cert-card">
-          <span class="cert-card__icon">🏅</span>
-          <h3>Certified Scrum Product Owner</h3>
-          <p>Scrum Alliance</p>
-        </div>
-        <div class="cert-card">
-          <span class="cert-card__icon">🎓</span>
-          <h3>Simplifying Complex Decision-Making</h3>
-          <p>Yale School of Management / ExecOnline</p>
-        </div>
-        <div class="cert-card">
-          <span class="cert-card__icon">🎓</span>
-          <h3>Managing to Optimize Engagement</h3>
-          <p>Columbia Business School / ExecOnline</p>
-        </div>
-        <div class="cert-card">
-          <span class="cert-card__icon">🎓</span>
-          <h3>Implementing Winning Strategies</h3>
-          <p>Columbia Business School / ExecOnline</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== Education & Publication ===== -->
-  <section class="section" id="education">
-    <div class="container">
-      <h2 class="section__title">Education &amp; Publication</h2>
-      <div class="edu-grid">
-        <div class="card">
-          <h3>B.S. in Physics <span class="accent">(Minor in Mathematics)</span></h3>
-          <p class="card__meta">University of Texas at Arlington</p>
-        </div>
-        <div class="card">
-          <h3>📄 Publication</h3>
-          <p><em>Characterization of GEM Chambers Using 13-bit KPiX Readout System</em> — available via UTA HEP Notes.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== Contact ===== -->
-  <section class="section section--dark" id="contact">
-    <div class="container contact">
-      <h2 class="section__title section__title--light">Let's Connect</h2>
-      <p class="contact__lead">I'm actively looking for my next opportunity. If you're building a strong team and need a leader who can bridge technical depth with strategic vision, I'd love to talk.</p>
-      <div class="contact__cards">
-        <a class="contact-card" href="mailto:safat.khaled@gmail.com">
-          <span class="contact-card__icon">✉️</span>
-          <span class="contact-card__label">Email</span>
-          <span class="contact-card__value">safat.khaled@gmail.com</span>
-        </a>
-        <a class="contact-card" href="tel:+19725716484">
-          <span class="contact-card__icon">📞</span>
-          <span class="contact-card__label">Phone</span>
-          <span class="contact-card__value">(972) 571-6484</span>
-        </a>
-        <a class="contact-card" href="https://www.linkedin.com/in/safat-khaled-362ab263/" target="_blank" rel="noopener">
-          <span class="contact-card__icon">💼</span>
-          <span class="contact-card__label">LinkedIn</span>
-          <span class="contact-card__value">Connect on LinkedIn</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <div class="container">
-      <p>© <span id="year"></span> Safat Khaled · Hickory Creek, TX · Built with ❤️ and plain HTML/CSS/JS</p>
-    </div>
-  </footer>
-
-  <script src="js/script.js"></script>
+  </div>
+</div>
 </body>
 </html>
